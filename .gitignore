@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Environment (never commit API keys)
+.env
+.env.local
+.env.*.local
+
+# Logs and OS
+*.log
+.DS_Store
+Thumbs.db

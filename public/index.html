@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI-Assisted Passive Recon Dashboard (Authorized Use Only)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>AI-Assisted Passive Recon Dashboard</h1>
+          <p class="subtitle">
+            Educational, authorized-use-only reconnaissance focused strictly on passive information gathering.
+          </p>
+        </div>
+        <div class="header-badge">
+          Passive only · No exploitation · Blue-team focused
+        </div>
+      </header>
+
+      <section class="disclaimer-card">
+        <h2>Ethical Use & Scope Confirmation</h2>
+        <p>
+          This interface is designed <strong>exclusively</strong> for:
+        </p>
+        <ul>
+          <li>Authorized penetration testing and security assessments</li>
+          <li>Academic and training environments</li>
+          <li>Blue-team attack surface awareness</li>
+        </ul>
+        <p class="warning-text">
+          It performs only <strong>passive</strong> data collection using publicly available information. No brute-force,
+          scanning, or exploitation capabilities are included or supported.
+        </p>
+        <form id="recon-form" class="recon-form" action="#" method="get">
+          <div class="form-row">
+            <label for="target">Target domain or URL</label>
+            <input
+              id="target"
+              name="target"
+              type="text"
+              placeholder="e.g. example.org or https://app.example.org"
+              required
+            />
+          </div>
+          <div class="form-row">
+            <label for="scopeDescription">Authorized scope & boundaries</label>
+            <textarea
+              id="scopeDescription"
+              name="scopeDescription"
+              rows="3"
+              placeholder="Describe the engagement scope, e.g. 'Educational lab. Only *.example.org production hosts. Passive recon only.'"
+              required
+            ></textarea>
+          </div>
+          <div class="form-row">
+            <label for="intendedUse">Intended use (optional, for your report)</label>
+            <input
+              id="intendedUse"
+              name="intendedUse"
+              type="text"
+              placeholder="e.g. University lab exercise, blue-team surface mapping, etc."
+            />
+          </div>
+          <div class="form-row checkbox-row">
+            <input type="checkbox" id="authorizationConfirmed" name="authorizationConfirmed" />
+            <label for="authorizationConfirmed">
+              I confirm that I am <strong>explicitly authorized</strong> to perform passive reconnaissance on this
+              target, and I will not use this tool for unauthorized or offensive purposes.
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="runReconBtn">Run Passive Recon</button>
+            <div class="progress-indicator" id="progressIndicator">
+              <div class="spinner" id="spinner" hidden></div>
+              <span id="progressText">Idle</span>
+            </div>
+          </div>
+          <div class="form-message" id="formMessage"></div>
+        </form>
+      </section>
+
+      <main class="grid-layout">
+        <section class="card">
+          <h2>DNS & Infrastructure</h2>
+          <div id="dnsContent" class="card-body muted">Run a recon session to populate DNS details.</div>
+        </section>
+
+        <section class="card">
+          <h2>TLS / Certificates</h2>
+          <div id="tlsContent" class="card-body muted">Certificate details for HTTPS-enabled targets will appear here.</div>
+        </section>
+
+        <section class="card">
+          <h2>HTTP Surface & Technology Fingerprinting</h2>
+          <div id="httpContent" class="card-body muted">
+            HTTP status, headers, identified technologies, and exposed pages/scripts will be summarized here.
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Subdomains (Passive CT Logs)</h2>
+          <div id="subdomainContent" class="card-body muted">
+            Subdomains discovered from public certificate transparency logs (no brute-forcing) will appear here.
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>robots.txt & Discovery Controls</h2>
+          <div id="robotsContent" class="card-body muted">
+            robots.txt directives (if present) can highlight intended indexing and discovery controls.
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Asset Relationship Map</h2>
+          <p class="card-intro">
+            Visual view of how the main hostname, pages, scripts, endpoints, and subdomains relate to each other.
+          </p>
+          <div id="relationshipContent" class="card-body muted">
+            Relationships will be rendered here after a recon run.
+          </div>
+        </section>
+
+        <section class="card wide">
+          <h2>AI-Assisted Recon Summary</h2>
+          <p class="card-intro">
+            When enabled on the server, the AI layer summarizes findings in defensive, low-risk language and structures
+            them for academic reporting.
+          </p>
+          <div class="ai-actions">
+            <button id="aiSummaryBtn" disabled>Generate AI Recon Summary</button>
+            <span id="aiStatus" class="muted small-text">AI summary is available after a recon run.</span>
+          </div>
+          <pre id="aiSummary" class="ai-output muted"></pre>
+        </section>
+
+        <section class="card wide">
+          <h2>Export & Reporting</h2>
+          <p class="card-intro">
+            Export structured findings for use in academic penetration testing reports or blue-team documentation.
+          </p>
+          <div class="export-actions">
+            <button id="exportJsonBtn" disabled>Download JSON</button>
+            <button id="exportMarkdownBtn" disabled>Download Markdown</button>
+            <button id="exportPdfBtn" disabled>Download PDF</button>
+          </div>
+          <p class="muted small-text">
+            All exports are designed to be <strong>informational and low-risk</strong>, focusing on configuration awareness
+            and documentation rather than exploitation paths.
+          </p>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <p>
+          Built for ethical security education and authorized defensive reconnaissance only.
+          Misuse may violate the law and professional codes of conduct.
+        </p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
